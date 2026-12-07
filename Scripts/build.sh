@@ -34,7 +34,8 @@ swift_embedded() {
 
 check_alloc() {   # $1 = ELF/wasm; prints any allocator symbols found
   local n; n=$(llvm-nm "$1" 2>/dev/null | grep -E " ($ALLOC_RE)\$" || true)
-  if [[ -z $n ]]; then echo "alloc symbols in $(basename "$1"): none"; else echo "alloc symbols in $(basename "$1"):"; echo "$n"; fi
+  if [[ -z $n ]]; then echo "alloc symbols in $(basename "$1"): none"
+  else echo "FAIL: alloc symbols in $(basename "$1"):"; echo "$n"; return 1; fi
 }
 
 build_host() {

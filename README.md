@@ -477,7 +477,7 @@ The full cross-target check (`Scripts/build.sh`) runs on Linux and needs:
 - `qemu-system-arm` and `qemu-system-misc` (for `qemu-system-riscv32`)
 - `gcc-arm-none-eabi` and `gcc-riscv64-unknown-elf`, only for their `libgcc.a` (64-bit arithmetic helpers); compiling and linking use `swiftc`, `clang` and `ld.lld` from the Swift toolchain
 
-On Ubuntu 24.04 the last two items are `apt` packages. Put these tools into a container image (for example on top of `swift:6.4.3-noble`) and run the scripts through it:
+On Ubuntu 24.04 the last two items are `apt` packages. [`Scripts/ci-setup.sh`](Scripts/ci-setup.sh) installs all of them into a stock `swift:6.4.3-noble` container, as CI does. Put these tools into a container image (for example on top of `swift:6.4.3-noble`) and run the scripts through it:
 
 ```sh
 Scripts/podman.sh swift test                 # unit tests on Linux
@@ -515,7 +515,7 @@ Sources/EmbeddedJSON/     the library
 Sources/json-probe/       verification program for all targets, plus the README examples
 Tests/EmbeddedJSONTests/  Swift Testing suite
 Embedded/probe/           bare-metal runtime and linker scripts for wasm-none and QEMU
-Scripts/                  build.sh, podman.sh, run-wasm.mjs, alloc-counter.c, gen-pow5.py
+Scripts/                  build.sh, ci-setup.sh, podman.sh, run-wasm.mjs, alloc-counter.c, gen-pow5.py
 ```
 
 ## Non-goals
