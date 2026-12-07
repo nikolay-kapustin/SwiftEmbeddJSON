@@ -1,0 +1,13 @@
+# SwiftPM and Scripts/build.sh output (everything goes into .build/)
+.build/
+.swiftpm/
+/Packages/
+*.xcodeproj
+xcuserdata/
+
+# macOS
+.DS_Store
+
+# Internal design notes, not published
+SPEC.md
+Containerfile
