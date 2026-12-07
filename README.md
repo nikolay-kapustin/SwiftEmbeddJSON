@@ -37,7 +37,7 @@ Add the package to `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/nikolay-kapustin/SwiftEmbeddJSON.git", branch: "main"),
+    .package(url: "https://github.com/nikolay-kapustin/SwiftEmbeddJSON.git", .upToNextMinor(from: "0.1.0")),
 ],
 targets: [
     .target(
@@ -47,6 +47,8 @@ targets: [
     ),
 ]
 ```
+
+While the version is 0.x, minor releases may contain breaking API changes, so `.upToNextMinor` accepts only 0.1.x patch releases.
 
 The package does not set any Embedded Swift flags itself, so it works as an ordinary dependency. For Embedded builds, your application, build script or Swift SDK passes `-enable-experimental-feature Embedded`, `-wmo` and the target triple. See [Building and testing](#building-and-testing).
 
