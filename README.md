@@ -1,5 +1,7 @@
 # EmbeddedJSON
 
+[![Tests](https://github.com/nikolay-kapustin/SwiftEmbeddJSON/actions/workflows/test.yml/badge.svg)](https://github.com/nikolay-kapustin/SwiftEmbeddJSON/actions/workflows/test.yml)
+
 A heap-free JSON parser for Embedded Swift. It reads a whole JSON document from a `Span<UInt8>` and gives you tokens one at a time (pull API) or through a callback (recursive API). The same source code runs on Linux, WebAssembly (WASI and freestanding) and microcontrollers such as the RP2040 (Cortex-M0+) and the ESP32-C6 (RISC-V).
 
 - **No heap.** No allocations on any path, including errors. Scanner state is a fixed 23 bytes on 32-bit targets.
